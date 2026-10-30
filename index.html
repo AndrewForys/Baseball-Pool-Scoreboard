@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="bbp-style.css">
+<link rel="stylesheet" href="style.css">
 <body style="display: flex; flex-direction: column; align-items: center;">
 </head>
 
 <h1>Player 1</h1>
 <div class="player">
     <div class="bases">
-        <button onclick="myFunction(this)" class="third normal"></button>
-        <button onclick="myFunction(this)" class="second normal"></button>
-        <button onclick="myFunction(this)" class="first normal"></button>
+        <button onclick="changeBaseColor(this)" class="third normal"></button>
+        <button onclick="changeBaseColor(this)" class="second normal"></button>
+        <button onclick="changeBaseColor(this)" class="first normal"></button>
     </div>
 
     <div class="scores">
@@ -30,9 +30,9 @@
 <h1>Player 2</h1>
 <div class="player">
     <div class="bases">
-        <button onclick="myFunction(this)" class="third normal"></button>
-        <button onclick="myFunction(this)" class="second normal"></button>
-        <button onclick="myFunction(this)" class="first normal"></button>
+        <button onclick="changeBaseColor(this)" class="third normal"></button>
+        <button onclick="changeBaseColor(this)" class="second normal"></button>
+        <button onclick="changeBaseColor(this)" class="first normal"></button>
     </div>
 
     <div class="scores">
@@ -51,15 +51,19 @@
 
 
 <script>
+runCountP1 = 0;
+outCountP1 = 0;
+runCountP2 = 0;
+outCountP2 = 0;
+
 //Initialize Player 1 counters
-document.getElementById("runCountP1").innerText = 0;
-document.getElementById("outCountP1").innerText = 0;
+document.getElementById("runCountP1").innerText = runCountP1;
+document.getElementById("outCountP1").innerText = outCountP1;
 //Initialize Player 2 counters
-document.getElementById("runCountP2").innerText = 0;
-document.getElementById("outCountP2").innerText = 0;
+document.getElementById("runCountP2").innerText = runCountP2;
+document.getElementById("outCountP2").innerText = outCountP2;
 
 //Player 1 run counter
-var runCountP1 = 0;
 function changeRunsP1(amount) {
     runCountP1 += amount;
     if (runCountP1 < 0) {
@@ -69,7 +73,6 @@ function changeRunsP1(amount) {
 }
 
 //Player 1 out counter
-var outCountP1 = 0;
 function changeOutsP1(amount) {
     outCountP1 += amount;
     if (outCountP1 < 0) {
@@ -82,7 +85,6 @@ function changeOutsP1(amount) {
 }
 
 //Player 2 run counter
-var runCountP2 = 0;
 function changeRunsP2(amount) {
     runCountP2 += amount;
     if (runCountP2 < 0) {
@@ -92,7 +94,6 @@ function changeRunsP2(amount) {
 }
 
 //Player 2 out counter
-var outCountP2 = 0;
 function changeOutsP2(amount) {
     outCountP2 += amount;
     if (outCountP2 < 0) {
@@ -103,7 +104,7 @@ function changeOutsP2(amount) {
     }
     document.getElementById("outCountP2").innerText = outCountP2;
 }
-function myFunction(button) {
+function changeBaseColor(button) {
     var buttonClass = button.getAttribute("class");
     var buttonBase = buttonClass.split(" ")[0]; // Get the base class (first, second, third)
     var buttonState = buttonClass.split(" ")[1]; // Get the current state (normal, selected)
