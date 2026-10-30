@@ -1,3 +1,15 @@
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: clamp(1.25rem, min(4.5vh, 8vw), 3rem);
+    padding-bottom: 1rem;
+}
+
 .normal {
     background-color: white;
     border-color: black;
@@ -9,54 +21,69 @@
 }
 
 .first {
-    width: 100px;
-    height: 100px;
-    transform: translatex(30px) translatey(90px) rotate(45deg);
+    width: var(--base-size);
+    height: var(--base-size);
+    transform: translatex(calc(var(--base-size) * 0.3)) translatey(calc(var(--base-size) * 0.9)) rotate(45deg);
 }
 
 .second {
-    width: 100px;
-    height: 100px;
-    transform: translatex(50px) translatey(10px) rotate(45deg);
+    width: var(--base-size);
+    height: var(--base-size);
+    transform: translatex(calc(var(--base-size) * 0.5)) translatey(calc(var(--base-size) * 0.1)) rotate(45deg);
 }
 
 .third {
-    width: 100px;
-    height: 100px;
-    transform: translatex(70px) translatey(90px) rotate(45deg);
+    width: var(--base-size);
+    height: var(--base-size);
+    transform: translatex(calc(var(--base-size) * 0.7)) translatey(calc(var(--base-size) * 0.9)) rotate(45deg);
 }
 
 .player {
+    --base-size: clamp(60px, min(13vh, 20vw), 180px);
+    --score-button-size: clamp(36px, min(6.5vh, 8vw), 90px);
     display: flex;
     flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0px, 5vw, 48px);
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .scores {
- font-size: 36px;
- display: flex;
- align-items: center;
- justify-content: space-around;
- flex-direction: column;
+    font-size: clamp(20px, min(4.5vh, 5vw), 64px);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: column;
 }
 
 .bases {
-    height: 220px;
-    width: 400px;
+    height: calc(var(--base-size) * 2.2);
+    width: calc(var(--base-size) * 4);
 }
 
 .scoreButton {
-    width: 50px;
-    height: 50px;
-    font-size: 24px;
+    width: var(--score-button-size);
+    height: var(--score-button-size);
+    font-size: clamp(18px, min(3vh, 4vw), 42px);
+    border-radius: 100px;
+}
+
+.runs,
+.outs {
+    white-space: nowrap;
 }
 
 .plus {
     background-color: #4CAF50; /* Green */
     color: white;
-    border-radius: 100px;
 }
 .minus {
     background-color: #f44336; /* Red */
     color: white;
-    border-radius: 100px;
+}
+
+button {
+    cursor: pointer;
 }
