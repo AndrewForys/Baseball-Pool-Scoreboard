@@ -31,17 +31,11 @@ function changeOuts(player, amount) {
     document.getElementById("outCountP" + (player + 1)).innerText = players[player].outs;
 }
 
+function changeBaseStatus(button) {
+    button.classList.toggle("normal");
+    button.classList.toggle("selected");
+}
 
-function changeBaseColor(button) {
-    var buttonClass = button.getAttribute("class");
-    var buttonBase = buttonClass.split(" ")[0]; // Get the base class (first, second, third)
-    var buttonState = buttonClass.split(" ")[1]; // Get the current state (normal, selected)
-    if (buttonState === "normal") {
-        buttonState = "selected";
-        button.setAttribute("class", buttonBase + " " + buttonState); // Update the clicked button to selected
-    }
-    else {
-        buttonState = "normal";
-        button.setAttribute("class", buttonBase + " " + buttonState); // Update the clicked button to normal
-    }
+function changeRunnerColor(player, color) {
+    document.documentElement.style.setProperty('--runner-color-' + (player + 1), color);
 }

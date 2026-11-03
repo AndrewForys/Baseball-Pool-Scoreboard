@@ -15,8 +15,13 @@ h1 {
     border-color: black;
 }
 
-.selected {
-    background-color: gold;
+.selected.p1 {
+    background-color: var(--runner-color-1, gold);
+    border-color: black;
+}
+
+.selected.p2 {
+    background-color: var(--runner-color-2, gold);
     border-color: black;
 }
 

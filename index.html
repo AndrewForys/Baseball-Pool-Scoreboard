@@ -9,9 +9,9 @@
 <h1>Player 1</h1>
 <div class="player">
     <div class="bases">
-        <button onclick="changeBaseColor(this)" class="third normal"></button>
-        <button onclick="changeBaseColor(this)" class="second normal"></button>
-        <button onclick="changeBaseColor(this)" class="first normal"></button>
+        <button onclick="changeBaseStatus(this)" class="third normal p1"></button>
+        <button onclick="changeBaseStatus(this)" class="second normal p1"></button>
+        <button onclick="changeBaseStatus(this)" class="first normal p1"></button>
     </div>
 
     <div class="scores">
@@ -31,9 +31,9 @@
 <h1>Player 2</h1>
 <div class="player">
     <div class="bases">
-        <button onclick="changeBaseColor(this)" class="third normal"></button>
-        <button onclick="changeBaseColor(this)" class="second normal"></button>
-        <button onclick="changeBaseColor(this)" class="first normal"></button>
+        <button onclick="changeBaseStatus(this)" class="third normal p2"></button>
+        <button onclick="changeBaseStatus(this)" class="second normal p2"></button>
+        <button onclick="changeBaseStatus(this)" class="first normal p2"></button>
     </div>
 
     <div class="scores">
@@ -48,6 +48,12 @@
             <button onclick="changeOuts(1, -1)" class="scoreButton minus">-</button>
         </div>
     </div>
+</div>
+
+<div>
+    <h2>Change Runner Color</h2>
+    <p>Player 1 Color:  <input type="color" id="runnerColorPicker1" value="gold" onchange="changeRunnerColor(0, this.value)"></p>
+    <p>Player 2 Color:  <input type="color" id="runnerColorPicker2" value="gold" onchange="changeRunnerColor(1, this.value)"></p>
 </div>
 
 </body>
